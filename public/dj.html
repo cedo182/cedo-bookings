@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book DJ Blitz — CedoBookings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand">Cedo<span>Bookings</span></a>
+        <div class="nav-links">
+            <a href="laundry.html">Laundry</a>
+            <a href="dj.html" class="active">DJ Blitz</a>
+            <a href="events.html">Events</a>
+            <a href="login.html">Customer Login</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>🎧 Request DJ Blitz / Event Booking</h2>
+            <p class="muted" style="margin-bottom: 1rem;">
+                Reggae, Dancehall, Amapiano &amp; Old School Bongo. Rates below are starting guides — final pricing is negotiable based on location, hours, and event size.
+            </p>
+
+            <form id="dj-form">
+                <div class="form-row">
+                    <label>
+                        Your Name *
+                        <input type="text" name="client_name" required placeholder="e.g. Brian Otieno">
+                    </label>
+                    <label>
+                        Phone Number *
+                        <input type="text" name="phone" required placeholder="e.g. 0740 112 216">
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <label>
+                        Email (optional)
+                        <input type="email" name="email" placeholder="you@email.com">
+                    </label>
+                    <label>
+                        Service Needed *
+                        <select name="service_type" id="service_type" required>
+                            <option value="DJ Night">DJ Night — from KSh 15,000</option>
+                            <option value="DJ + MC">DJ + MC Package — from KSh 20,000</option>
+                            <option value="Event Organisation">Full Event Organisation — from KSh 25,000</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <label>
+                        Event Date *
+                        <input type="date" name="event_date" id="event_date" required>
+                    </label>
+                    <label>
+                        Preferred Time (e.g. 8 PM – 2 AM)
+                        <input type="text" name="preferred_time" placeholder="e.g. 9:00 PM – 3:00 AM">
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <label>
+                        Location / Venue *
+                        <input type="text" name="location" required placeholder="e.g. Qlounge, Nyali, Kilifi">
+                    </label>
+                    <label>
+                        Hours (optional)
+                        <input type="number" name="hours" min="1" placeholder="e.g. 6">
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <label>
+                        Expected Crowd (optional)
+                        <input type="number" name="expected_crowd" min="1" placeholder="e.g. 150">
+                    </label>
+                    <label>
+                        Proposed Budget (KSh) — optional
+                        <input type="number" name="proposed_budget" min="0" placeholder="Your offer, e.g. 18000">
+                    </label>
+                </div>
+
+                <label>
+                    Notes / Requests
+                    <textarea name="notes" rows="3" placeholder="Songs, MC announcements, setup details, negotiation notes..."></textarea>
+                </label>
+
+                <div class="card" style="margin: 0; background: var(--bg);">
+                    <strong>Starting Rate: </strong>
+                    <span id="quote-display" style="color: var(--accent); font-size: 1.2rem; font-weight: 800;">From KSh 15,000</span>
+                    <p class="muted">Final price is negotiable with DJ Blitz. A deposit will be agreed after confirmation via M-Pesa 0740112216 (Pochi la Biashara).</p>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Request Booking &amp; Quote</button>
+                <p id="dj-msg" class="success-msg"></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/dj.js"></script>
+</body>
+</html>

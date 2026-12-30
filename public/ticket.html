@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Ticket — CedoBookings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand">Cedo<span>Bookings</span></a>
+        <div class="nav-links">
+            <a href="laundry.html">Laundry</a>
+            <a href="dj.html">DJ Blitz</a>
+            <a href="events.html">Events</a>
+            <a href="login.html">Customer Login</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 620px;">
+        <div id="ticket-loading" class="card">
+            <p class="muted">Loading your ticket...</p>
+        </div>
+
+        <div id="ticket-error" class="card hidden">
+            <h2>Ticket Not Found</h2>
+            <p class="muted" id="ticket-error-msg"></p>
+            <a href="events.html" class="btn btn-primary" style="margin-top:1rem;">Back to Events</a>
+        </div>
+
+        <div id="ticket-card" class="card hidden" style="text-align:center;">
+            <p class="muted" style="letter-spacing:0.1em; text-transform:uppercase; font-size:0.8rem;">CedoBookings E-Ticket</p>
+            <h2 id="t-ev-title" style="margin:0.5rem 0;"></h2>
+            <p class="muted" id="t-ev-meta"></p>
+
+            <!-- STRONG WARNING WHEN PENDING -->
+            <div id="pending-banner" style="background:rgba(234,179,8,0.15); border:2px solid #eab308; border-radius:10px; padding:0.85rem; margin:1rem 0;">
+                <strong style="color:#fde047; font-size:1.05rem;">⚠ NOT VALID FOR ENTRY YET</strong>
+                <p class="muted" style="margin-top:0.35rem;">
+                    Your ticket is waiting for admin to confirm your M-Pesa payment.
+                    Show this code at the gate only after status changes to <strong>Valid</strong>.
+                </p>
+                <p style="margin-top:0.4rem;">
+                    Expected Amount: <strong id="t-expected-banner" style="color:var(--accent);"></strong>
+                </p>
+            </div>
+
+            <div style="margin: 0.75rem 0;">
+                <span id="t-status" class="badge badge-pending">Pending Verification</span>
+                <p class="muted" id="t-status-note" style="margin-top:0.4rem; font-size:0.85rem;"></p>
+            </div>
+
+            <div style="background:#fff; display:inline-block; padding:10px; border-radius:12px; margin:0.5rem 0;">
+                <img id="t-qr" alt="Ticket QR Code" style="width:210px; height:210px; display:block;">
+            </div>
+
+            <p style="margin-top:0.75rem;">
+                <strong>Ticket Code:</strong>
+                <span id="t-code" style="color:var(--accent); font-size:1.15rem; font-weight:800;"></span>
+            </p>
+
+            <div style="text-align:left; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:1rem; margin:1.25rem 0;">
+                <p><strong>Tier:</strong> <span id="t-tier"></span></p>
+                <p><strong>Quantity:</strong> <span id="t-qty"></span></p>
+                <p><strong>Expected Total Paid:</strong> <span id="t-paid" style="color:var(--accent); font-weight:700;"></span></p>
+                <p><strong>M-Pesa Code:</strong> <span id="t-mpesa"></span></p>
+                <p><strong>Buyer:</strong> <span id="t-buyer"></span></p>
+            </div>
+
+            <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+                <a id="t-download" class="btn btn-blue" download="cedo-ticket.png">Download QR</a>
+                <button onclick="window.print()" class="btn btn-primary">Print Ticket</button>
+                <a href="events.html" class="btn btn-sm" style="border:1px solid var(--border);">More Events</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/ticket.js"></script>
+</body>
+</html>

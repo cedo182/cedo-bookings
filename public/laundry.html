@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laundry Booking — CedoBookings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand">Cedo<span>Bookings</span></a>
+        <div class="nav-links">
+            <a href="laundry.html" class="active">Laundry</a>
+            <a href="dj.html">DJ Blitz</a>
+            <a href="events.html">Events</a>
+            <a href="login.html">Customer Login</a>
+            <a href="#" id="logout-link" class="hidden">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- PRICE LIST -->
+        <div class="card">
+            <h2>🧺 Laundry Services — Kilifi Town Only</h2>
+            <p class="muted" style="margin-bottom: 0.75rem;">
+                We currently serve <strong>Kilifi Town only</strong>. Drop-off is free; pickup delivery in Kilifi Town is KSh 100.
+            </p>
+            <ul style="list-style:none; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:0.5rem;">
+                <li>👕 Clothes (Wash &amp; Fold): <strong>KSh 60 / kg</strong></li>
+                <li>🛏 Duvet: <strong>KSh 250 each</strong></li>
+                <li>🧼 Carpet: <strong>Small 250 • Medium 450 • Large 700</strong></li>
+                <li>📦 Folding: <strong>FREE</strong></li>
+                <li>🔥 Ironing: Shirt 40 • Trouser 40 • Dress 80 • Suit 150 • Coat 150</li>
+                <li>⚡ Express same-day: <strong>+KSh 150</strong></li>
+            </ul>
+        </div>
+
+        <!-- AUTH PROMPT -->
+        <div id="auth-prompt" class="card">
+            <h2>Customer Laundry Portal</h2>
+            <p class="muted" style="margin-bottom: 1rem;">
+                Log in or create a customer account to book pickup and track your clothes.
+            </p>
+            <a href="login.html" class="btn btn-blue">Login / Register</a>
+        </div>
+
+        <!-- LOGGED IN APP -->
+        <div id="laundry-app" class="hidden">
+            <div class="card">
+                <h2>Book Laundry Pickup</h2>
+                <p class="muted" id="welcome-text" style="margin-bottom: 1rem;"></p>
+
+                <form id="laundry-form">
+                    <div class="form-row">
+                        <label>
+                            Pickup Date *
+                            <input type="date" name="pickup_date" id="pickup_date" required>
+                        </label>
+                        <label>
+                            Delivery Option
+                            <select name="delivery_type" id="delivery_type">
+                                <option value="Drop-off">Drop-off at shop (Free)</option>
+                                <option value="Pickup">Pickup from my location (+KSh 100)</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="form-row">
+                        <label>
+                            Clothes Weight (kg) — KSh 60/kg
+                            <input type="number" name="clothes_kg" id="clothes_kg" min="0" step="0.5" placeholder="e.g. 4">
+                        </label>
+                        <label>
+                            Duvets (KSh 250 each)
+                            <input type="number" name="duvet_qty" id="duvet_qty" min="0" value="0">
+                        </label>
+                    </div>
+
+                    <div class="form-row">
+                        <label>
+                            Carpet Size (KSh 250 / 450 / 700)
+                            <select name="carpet_size" id="carpet_size">
+                                <option value="">No carpet</option>
+                                <option value="Small">Small — KSh 250</option>
+                                <option value="Medium">Medium — KSh 450</option>
+                                <option value="Large">Large — KSh 700</option>
+                            </select>
+                        </label>
+                        <label>
+                            Carpet Quantity
+                            <input type="number" name="carpet_qty" id="carpet_qty" min="0" value="0">
+                        </label>
+                    </div>
+
+                    <fieldset style="border:1px solid var(--border); border-radius:8px; padding:0.75rem;">
+                        <legend style="padding:0 0.5rem; font-size:0.85rem; color:var(--muted);">Ironing Items (optional)</legend>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:0.5rem;">
+                            <label>Shirt (40)<input type="number" data-iron="Shirt" class="iron-qty" min="0" value="0"></label>
+                            <label>Trouser (40)<input type="number" data-iron="Trouser" class="iron-qty" min="0" value="0"></label>
+                            <label>Dress (80)<input type="number" data-iron="Dress" class="iron-qty" min="0" value="0"></label>
+                            <label>Suit (150)<input type="number" data-iron="Suit" class="iron-qty" min="0" value="0"></label>
+                            <label>Coat (150)<input type="number" data-iron="Coat" class="iron-qty" min="0" value="0"></label>
+                        </div>
+                    </fieldset>
+
+                    <label style="flex-direction:row; align-items:center; gap:0.5rem;">
+                        <input type="checkbox" name="express" id="express" style="width:auto;">
+                        Express Same-Day Service (+KSh 150)
+                    </label>
+
+                    <label>
+                        Address in Kilifi Town *
+                        <input type="text" name="address" id="address" required placeholder="e.g. Kilifi CBD / Mnarani / Bofa">
+                    </label>
+
+                    <label>
+                        Notes (optional)
+                        <textarea name="notes" rows="2" placeholder="Stains, special instructions..."></textarea>
+                    </label>
+
+                    <div class="card" style="margin:0; background:var(--bg);">
+                        <strong>Estimated Total: </strong>
+                        <span id="laundry-estimate" style="color:var(--accent); font-size:1.25rem; font-weight:800;">KSh 0</span>
+                        <p class="muted">Final price may be adjusted after weighing.</p>
+                    </div>
+
+                    <div class="card" style="margin:0; background:var(--bg); border-color:var(--accent);">
+                        <strong>💳 Payment: M-Pesa 0740112216 (Pochi la Biashara)</strong>
+                        <p class="muted">Pay your estimated amount via M-Pesa before submitting, then enter your transaction code below.</p>
+                    </div>
+
+                    <label>
+                        M-Pesa Transaction Code *
+                        <input type="text" name="mpesa_code" required placeholder="e.g. QGH7X8Y9Z">
+                    </label>
+
+                    <button type="submit" class="btn btn-blue">Submit Laundry Booking</button>
+                    <p id="laundry-msg" class="success-msg"></p>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>My Laundry Bookings</h2>
+                <div id="bookings-list"><p class="muted">Loading...</p></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/laundry.js"></script>
+</body>
+</html>

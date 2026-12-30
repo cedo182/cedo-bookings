@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Control Panel — CedoBookings</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="../index.html" class="brand">Cedo<span>Admin</span></a>
+        <div class="nav-links">
+            <a href="../laundry.html">Laundry</a>
+            <a href="../dj.html">DJ Blitz</a>
+            <a href="../events.html">Events</a>
+            <a href="#" id="logout-link" class="hidden">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- ADMIN LOGIN -->
+        <div id="admin-login-box" class="card" style="max-width: 450px; margin: 2rem auto;">
+            <h2>Admin Login</h2>
+            <form id="admin-login-form">
+                <label>
+                    Admin Email
+                    <input type="email" id="admin-email" required placeholder="cedrickokwara@gmail.com">
+                </label>
+                <label>
+                    Password
+                    <input type="password" id="admin-pass" required placeholder="••••••••">
+                </label>
+                <button type="submit" class="btn btn-primary">Login as Admin</button>
+                <p id="admin-login-msg" class="error-msg"></p>
+            </form>
+        </div>
+
+        <!-- ADMIN PANEL -->
+        <div id="admin-panel" class="hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+                <h2>Admin Dashboard</h2>
+                <button class="btn btn-blue btn-sm" onclick="exportAllCsv()">⬇ Export All CSV</button>
+            </div>
+
+            <!-- STATS -->
+            <div class="stats-grid">
+                <div class="stat-box"><strong id="stat-laundry">0</strong><span>Laundry</span></div>
+                <div class="stat-box"><strong id="stat-dj">0</strong><span>DJ Bookings</span></div>
+                <div class="stat-box"><strong id="stat-events">0</strong><span>Events</span></div>
+                <div class="stat-box"><strong id="stat-tickets">0</strong><span>Tickets Sold</span></div>
+                <div class="stat-box"><strong id="stat-deposits">KSh 0</strong><span>DJ Deposits</span></div>
+                <div class="stat-box"><strong id="stat-ticket-rev">KSh 0</strong><span>Ticket Revenue</span></div>
+            </div>
+
+            <!-- QUICK TICKET CHECK-IN -->
+            <div class="card">
+                <h3>⚡ Quick Ticket Check-In / Verify</h3>
+                <div class="form-row">
+                    <label>
+                        Enter Ticket Code or M-Pesa Code
+                        <input type="text" id="quick-ticket-input" placeholder="e.g. CB-TKT-0001 or QGH7X8Y9Z">
+                    </label>
+                    <label>
+                        Action
+                        <select id="quick-ticket-action">
+                            <option value="Valid">Mark as Valid (Payment Confirmed)</option>
+                            <option value="Checked In">Mark as Checked In (At Gate)</option>
+                            <option value="Cancelled">Mark as Cancelled</option>
+                        </select>
+                    </label>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="quickTicketAction()">Apply</button>
+                <p id="quick-ticket-msg" class="success-msg"></p>
+            </div>
+
+            <!-- SEARCH -->
+            <div class="card">
+                <label>
+                    🔍 Search all bookings / tickets (name, phone, code, M-Pesa)
+                    <input type="text" id="global-search" placeholder="Type to filter tables..." oninput="applySearch()">
+                </label>
+            </div>
+
+            <!-- LAUNDRY -->
+            <div class="card">
+                <h3>🧺 Laundry Bookings</h3>
+                <div class="table-wrap" id="laundry-table">Loading...</div>
+            </div>
+
+            <!-- DJ -->
+            <div class="card">
+                <h3>🎧 DJ Blitz Bookings</h3>
+                <div class="table-wrap" id="dj-table">Loading...</div>
+            </div>
+
+            <!-- CREATE EVENT -->
+            <div class="card">
+                <h3>🎉 Create Event &amp; Ticket Tiers</h3>
+                <form id="create-event-form">
+                    <div class="form-row">
+                        <label>Event Title *<input type="text" id="ev-title" required placeholder="e.g. Kilifi Neon Night"></label>
+                        <label>Venue *<input type="text" id="ev-venue" required placeholder="e.g. Qlounge, Kilifi"></label>
+                    </div>
+                    <div class="form-row">
+                        <label>Event Date *<input type="date" id="ev-date" required></label>
+                        <label>Start Time<input type="text" id="ev-time" placeholder="e.g. 8:00 PM"></label>
+                    </div>
+                    <div class="form-row">
+                        <label>Payment Number (M-Pesa / Pochi)<input type="text" id="ev-payment" value="0740112216 - Pochi la Biashara"></label>
+                        <label>Payment Instructions<input type="text" id="ev-instr" value="Send payment via M-Pesa to 0740112216 (Pochi la Biashara) and enter the transaction code."></label>
+                    </div>
+                    <label>Description<textarea id="ev-desc" rows="2" placeholder="Event details..."></textarea></label>
+                    <div class="form-row">
+                        <label>Ticket Tier 1 Name<input type="text" id="tt1-name" value="Regular" required></label>
+                        <label>Price (KSh)<input type="number" id="tt1-price" value="500" required></label>
+                    </div>
+                    <div class="form-row">
+                        <label>Quantity Available<input type="number" id="tt1-qty" value="100" required></label>
+                        <label>Optional VIP Tier Name<input type="text" id="tt2-name" placeholder="VIP (optional)"></label>
+                    </div>
+                    <div class="form-row">
+                        <label>VIP Price (KSh)<input type="number" id="tt2-price" placeholder="1500"></label>
+                        <label>VIP Quantity<input type="number" id="tt2-qty" placeholder="30"></label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Event</button>
+                    <p id="ev-msg" class="success-msg"></p>
+                </form>
+            </div>
+
+            <!-- TICKETS TABLE -->
+            <div class="card">
+                <h3>🎟 Tickets Sold (Verify M-Pesa &amp; Check-in)</h3>
+                <div class="table-wrap" id="tickets-table">Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>
