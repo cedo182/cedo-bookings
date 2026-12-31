@@ -10,6 +10,7 @@ const authRoutes = require('./routes/auth');
 const laundryRoutes = require('./routes/laundry');
 const djRoutes = require('./routes/dj');
 const eventsRoutes = require('./routes/events');
+const webdevRoutes = require('./routes/webdev');
 const adminRoutes = require('./routes/admin');
 
 const app = express();
@@ -39,6 +40,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/laundry', bookingLimiter, laundryRoutes);
 app.use('/api/dj', bookingLimiter, djRoutes);
 app.use('/api/events', bookingLimiter, eventsRoutes);
+app.use('/api/webdev', bookingLimiter, webdevRoutes);
 app.use('/api/admin', adminRoutes);
 
 (async () => {

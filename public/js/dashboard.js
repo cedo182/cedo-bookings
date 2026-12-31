@@ -1,7 +1,7 @@
 let token = localStorage.getItem('token');
 let user = JSON.parse(localStorage.getItem('user') || 'null');
 
-let cache = { laundry: [], dj: [], tickets: [] };
+let cache = { laundry: [], dj: [], tickets: [], webdev: [] };
 
 const loginBox = document.getElementById('admin-login-box');
 const adminPanel = document.getElementById('admin-panel');
@@ -27,6 +27,7 @@ function refreshAll() {
     loadLaundry();
     loadDj();
     loadTickets();
+    loadWebdev();
 }
 
 logoutLink.addEventListener('click', function(e) {
@@ -97,6 +98,8 @@ async function loadStats() {
         document.getElementById('stat-dj').textContent = s.total_dj;
         document.getElementById('stat-events').textContent = s.total_events;
         document.getElementById('stat-tickets').textContent = s.total_tickets;
+        const wdEl = document.getElementById('stat-webdev');
+        if (wdEl) wdEl.textContent = s.total_webdev;
         document.getElementById('stat-deposits').textContent = 'KSh ' + Number(s.total_deposits_collected).toLocaleString();
         document.getElementById('stat-ticket-rev').textContent = 'KSh ' + Number(s.total_ticket_revenue).toLocaleString();
     } catch (e) { console.error(e); }
@@ -119,7 +122,6 @@ function renderLaundry() {
         const hay = `${b.booking_code||''} ${b.full_name||''} ${b.phone||''} ${b.mpesa_code||''} ${b.address||''} ${b.status||''}`.toLowerCase();
         return hay.includes(q);
     });
-
     if (rows.length === 0) { el.innerHTML = `<p class="muted">No laundry bookings found.</p>`; return; }
 
     const statuses = ['Pending', 'Picked Up', 'Washing', 'Ready', 'Delivered', 'Cancelled'];
@@ -168,7 +170,6 @@ function renderDj() {
         const hay = `cb-dj-${b.id} ${b.client_name||''} ${b.phone||''} ${b.service_type||''} ${b.location||''} ${b.status||''}`.toLowerCase();
         return hay.includes(q);
     });
-
     if (rows.length === 0) { el.innerHTML = `<p class="muted">No DJ bookings found.</p>`; return; }
 
     const statuses = ['Requested', 'Confirmed', 'Deposit Paid', 'Completed', 'Cancelled'];
@@ -204,6 +205,61 @@ window.updateDj = async function(id) {
         })
     });
     loadStats(); loadDj();
+};
+
+// ================= WEB DEV =================
+async function loadWebdev() {
+    const el = document.getElementById('webdev-table');
+    if (!el) return;
+    try {
+        const res = await fetch('/api/webdev/all', { headers: { 'Authorization': 'Bearer ' + token } });
+        cache.webdev = await res.json();
+        renderWebdev();
+    } catch (e) { el.innerHTML = `<p class="error-msg">${e.message}</p>`; }
+}
+
+function renderWebdev() {
+    const el = document.getElementById('webdev-table');
+    if (!el) return;
+    const q = (document.getElementById('global-search')?.value || '').toLowerCase();
+    const rows = cache.webdev.filter(b => {
+        const hay = `${b.booking_code||''} ${b.client_name||''} ${b.phone||''} ${b.package_type||''} ${b.status||''}`.toLowerCase();
+        return hay.includes(q);
+    });
+    if (rows.length === 0) { el.innerHTML = `<p class="muted">No web development requests yet.</p>`; return; }
+
+    const statuses = ['Requested', 'Quoted', 'Confirmed', 'Deposit Paid', 'In Progress', 'Delivered', 'Cancelled'];
+    let html = `<table><thead><tr><th>Code</th><th>Client</th><th>Package</th><th>Details</th><th>Budget</th><th>Agreed</th><th>Deposit</th><th>Status</th><th>Save</th></tr></thead><tbody>`;
+    rows.forEach(b => {
+        const opts = statuses.map(s => `<option value="${s}" ${b.status === s ? 'selected' : ''}>${s}</option>`).join('');
+        const agreed = b.agreed_price || 0;
+        const balance = Math.max(0, Number(agreed) - Number(b.deposit_paid || 0));
+        html += `<tr>
+            <td>${b.booking_code || 'CB-WD-' + String(b.id).padStart(3,'0')}</td>
+            <td>${b.client_name}<br><small class="muted">${b.phone || ''}</small><br>${waBtn(b.phone, `Hi ${b.client_name}, regarding your ${b.package_type} request ${b.booking_code || ''}.`)}</td>
+            <td>${b.package_type}</td>
+            <td style="max-width:220px;"><small>${b.project_details || ''}</small></td>
+            <td>${b.proposed_budget ? 'KSh ' + Number(b.proposed_budget).toLocaleString() : '-'}</td>
+            <td><input type="number" id="wd-agreed-${b.id}" value="${b.agreed_price || ''}" placeholder="Agreed" style="width:85px;"><br><small class="muted">Bal: KSh ${balance.toLocaleString()}</small></td>
+            <td><input type="number" id="wd-dep-${b.id}" value="${b.deposit_paid || 0}" style="width:75px;"></td>
+            <td><select id="wdstatus-${b.id}">${opts}</select></td>
+            <td><button class="btn btn-primary btn-sm" onclick="updateWebdev(${b.id})">Save</button></td>
+        </tr>`;
+    });
+    el.innerHTML = html + `</tbody></table>`;
+}
+
+window.updateWebdev = async function(id) {
+    await fetch('/api/webdev/' + id, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({
+            status: document.getElementById('wdstatus-' + id).value,
+            agreed_price: document.getElementById('wd-agreed-' + id).value || null,
+            deposit_paid: document.getElementById('wd-dep-' + id).value || 0
+        })
+    });
+    loadStats(); loadWebdev();
 };
 
 // ================= CREATE EVENT =================
@@ -279,7 +335,6 @@ function renderTickets() {
         const hay = `${t.ticket_code||''} ${t.buyer_name||''} ${t.buyer_phone||''} ${t.mpesa_code||''} ${t.event_title||''} ${t.status||''}`.toLowerCase();
         return hay.includes(q);
     });
-
     if (rows.length === 0) { el.innerHTML = `<p class="muted">No tickets sold yet.</p>`; return; }
 
     const statuses = ['Pending Verification', 'Valid', 'Checked In', 'Cancelled'];
@@ -395,6 +450,7 @@ window.applySearch = function() {
     renderLaundry();
     renderDj();
     renderTickets();
+    renderWebdev();
 };
 
 window.exportAllCsv = function() {
@@ -414,6 +470,15 @@ window.exportAllCsv = function() {
         const agreed = b.agreed_price || b.estimated_price || 0;
         const bal = Math.max(0, Number(agreed) - Number(b.deposit_paid || 0));
         lines.push(`${b.id},"CB-DJ-${String(b.id).padStart(3,'0')}","${(b.client_name || '').replace(/"/g, '""')}","${b.phone || ''}","${b.service_type}","${b.event_date ? b.event_date.slice(0,10) : ''}","${b.preferred_time || ''}","${(b.location || '').replace(/"/g, '""')}","${b.estimated_price}","${b.proposed_budget || ''}","${agreed}","${b.deposit_paid || 0}","${bal}","${b.status}"`);
+    });
+
+    lines.push('');
+    lines.push('=== WEB DEV REQUESTS ===');
+    lines.push('Code,Client,Phone,Package,Details,Budget,Agreed,Deposit,Balance,Status');
+    cache.webdev.forEach(b => {
+        const agreed = b.agreed_price || 0;
+        const bal = Math.max(0, Number(agreed) - Number(b.deposit_paid || 0));
+        lines.push(`"${b.booking_code || b.id}","${(b.client_name || '').replace(/"/g, '""')}","${b.phone || ''}","${b.package_type}","${(b.project_details || '').replace(/"/g, '""')}","${b.proposed_budget || ''}","${agreed}","${b.deposit_paid || 0}","${bal}","${b.status}"`);
     });
 
     lines.push('');

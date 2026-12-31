@@ -15,12 +15,12 @@
             <a href="../laundry.html">Laundry</a>
             <a href="../dj.html">DJ Blitz</a>
             <a href="../events.html">Events</a>
+            <a href="../webdev.html">Web Dev</a>
             <a href="#" id="logout-link" class="hidden">Logout</a>
         </div>
     </nav>
 
     <div class="container">
-        <!-- ADMIN LOGIN -->
         <div id="admin-login-box" class="card" style="max-width: 450px; margin: 2rem auto;">
             <h2>Admin Login</h2>
             <form id="admin-login-form">
@@ -37,24 +37,22 @@
             </form>
         </div>
 
-        <!-- ADMIN PANEL -->
         <div id="admin-panel" class="hidden">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
                 <h2>Admin Dashboard</h2>
                 <button class="btn btn-blue btn-sm" onclick="exportAllCsv()">⬇ Export All CSV</button>
             </div>
 
-            <!-- STATS -->
             <div class="stats-grid">
                 <div class="stat-box"><strong id="stat-laundry">0</strong><span>Laundry</span></div>
                 <div class="stat-box"><strong id="stat-dj">0</strong><span>DJ Bookings</span></div>
                 <div class="stat-box"><strong id="stat-events">0</strong><span>Events</span></div>
                 <div class="stat-box"><strong id="stat-tickets">0</strong><span>Tickets Sold</span></div>
+                <div class="stat-box"><strong id="stat-webdev">0</strong><span>Web Dev Requests</span></div>
                 <div class="stat-box"><strong id="stat-deposits">KSh 0</strong><span>DJ Deposits</span></div>
                 <div class="stat-box"><strong id="stat-ticket-rev">KSh 0</strong><span>Ticket Revenue</span></div>
             </div>
 
-            <!-- QUICK TICKET CHECK-IN -->
             <div class="card">
                 <h3>⚡ Quick Ticket Check-In / Verify</h3>
                 <div class="form-row">
@@ -75,27 +73,28 @@
                 <p id="quick-ticket-msg" class="success-msg"></p>
             </div>
 
-            <!-- SEARCH -->
             <div class="card">
                 <label>
-                    🔍 Search all bookings / tickets (name, phone, code, M-Pesa)
+                    🔍 Search all bookings / tickets / requests (name, phone, code, M-Pesa)
                     <input type="text" id="global-search" placeholder="Type to filter tables..." oninput="applySearch()">
                 </label>
             </div>
 
-            <!-- LAUNDRY -->
             <div class="card">
                 <h3>🧺 Laundry Bookings</h3>
                 <div class="table-wrap" id="laundry-table">Loading...</div>
             </div>
 
-            <!-- DJ -->
             <div class="card">
                 <h3>🎧 DJ Blitz Bookings</h3>
                 <div class="table-wrap" id="dj-table">Loading...</div>
             </div>
 
-            <!-- CREATE EVENT -->
+            <div class="card">
+                <h3>💻 Web Development Requests</h3>
+                <div class="table-wrap" id="webdev-table">Loading...</div>
+            </div>
+
             <div class="card">
                 <h3>🎉 Create Event &amp; Ticket Tiers</h3>
                 <form id="create-event-form">
@@ -129,7 +128,6 @@
                 </form>
             </div>
 
-            <!-- TICKETS TABLE -->
             <div class="card">
                 <h3>🎟 Tickets Sold (Verify M-Pesa &amp; Check-in)</h3>
                 <div class="table-wrap" id="tickets-table">Loading...</div>
