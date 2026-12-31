@@ -42,6 +42,56 @@ async function loadEvents() {
 
 loadEvents();
 
+window.findTicket = async function() {
+    const q = document.getElementById('find-ticket-input').value.trim();
+    const msg = document.getElementById('find-ticket-msg');
+    if (!q) { msg.textContent = 'Enter a ticket code or phone number.'; return; }
+    msg.textContent = 'Searching...';
+    try {
+        const res = await fetch('/api/events/find-ticket?q=' + encodeURIComponent(q));
+        const rows = await res.json();
+        if (!res.ok) { msg.textContent = '❌ ' + (rows.error || 'Not found'); return; }
+        if (rows.length === 0) { msg.textContent = '❌ No ticket found for that code/phone.'; return; }
+        window.location.href = 'ticket.html?code=' + encodeURIComponent(rows[0].ticket_code);
+    } catch (e) { msg.textContent = '❌ ' + e.message; }
+};
+
+// Host event form
+document.getElementById('host-event-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const msg = document.getElementById('he-msg');
+    msg.textContent = 'Submitting...';
+    msg.style.color = 'var(--muted)';
+
+    const payload = {
+        title: document.getElementById('he-title').value,
+        venue: document.getElementById('he-venue').value,
+        event_date: document.getElementById('he-date').value,
+        start_time: document.getElementById('he-time').value,
+        organizer_name: document.getElementById('he-org').value,
+        organizer_phone: document.getElementById('he-phone').value,
+        description: document.getElementById('he-desc').value,
+        listing_mpesa_code: document.getElementById('he-mpesa').value,
+        ticket_types: [{ name: 'Regular', price: 500, quantity_available: 100 }]
+    };
+
+    try {
+        const res = await fetch('/api/events/request', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) { msg.textContent = '❌ ' + data.error; msg.style.color = '#fca5a5'; return; }
+        msg.textContent = '✅ ' + data.message;
+        msg.style.color = '#86efac';
+        this.reset();
+    } catch (err) {
+        msg.textContent = '❌ ' + err.message;
+        msg.style.color = '#fca5a5';
+    }
+});
+
 window.openBuyModal = function(eventId) {
     const ev = allEvents.find(e => e.id === eventId);
     if (!ev) return;
@@ -63,7 +113,6 @@ window.openBuyModal = function(eventId) {
     updateTotal();
     document.getElementById('buy-ticket-form').classList.remove('hidden');
     document.getElementById('buy-msg').textContent = '';
-
     document.getElementById('ticket-modal').classList.remove('hidden');
 };
 
@@ -106,14 +155,11 @@ document.getElementById('buy-ticket-form').addEventListener('submit', async func
             body: JSON.stringify(payload)
         });
         const data = await res.json();
-
         if (!res.ok) {
             msg.textContent = '❌ ' + (data.error || 'Failed to buy ticket');
             msg.style.color = '#fca5a5';
             return;
         }
-
-        // Redirect to dedicated ticket confirmation page
         window.location.href = 'ticket.html?code=' + encodeURIComponent(data.ticket_code);
     } catch (err) {
         msg.textContent = '❌ Network error: ' + err.message;

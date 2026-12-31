@@ -22,17 +22,17 @@
 
     <div class="container">
         <div id="admin-login-box" class="card" style="max-width: 450px; margin: 2rem auto;">
-            <h2>Admin Login</h2>
+            <h2>Admin / Staff Login</h2>
             <form id="admin-login-form">
                 <label>
-                    Admin Email
+                    Email
                     <input type="email" id="admin-email" required placeholder="cedrickokwara@gmail.com">
                 </label>
                 <label>
                     Password
                     <input type="password" id="admin-pass" required placeholder="••••••••">
                 </label>
-                <button type="submit" class="btn btn-primary">Login as Admin</button>
+                <button type="submit" class="btn btn-primary">Login</button>
                 <p id="admin-login-msg" class="error-msg"></p>
             </form>
         </div>
@@ -53,29 +53,38 @@
                 <div class="stat-box"><strong id="stat-ticket-rev">KSh 0</strong><span>Ticket Revenue</span></div>
             </div>
 
+            <!-- QUICK TICKET CHECK-IN -->
             <div class="card">
-                <h3>⚡ Quick Ticket Check-In / Verify</h3>
+                <h3>⚡ Quick Ticket Check-In / Verify by M-Pesa Code</h3>
                 <div class="form-row">
                     <label>
                         Enter Ticket Code or M-Pesa Code
-                        <input type="text" id="quick-ticket-input" placeholder="e.g. CB-TKT-0001 or QGH7X8Y9Z">
+                        <input type="text" id="quick-ticket-input" placeholder="e.g. CB-TKT-0001 or ULV4L89717">
                     </label>
+                    <label>
+                        Actual Amount Paid (KSh)
+                        <input type="number" id="quick-ticket-amount" placeholder="e.g. 500" min="0">
+                    </label>
+                </div>
+                <div class="form-row">
                     <label>
                         Action
                         <select id="quick-ticket-action">
-                            <option value="Valid">Mark as Valid (Payment Confirmed)</option>
-                            <option value="Checked In">Mark as Checked In (At Gate)</option>
-                            <option value="Cancelled">Mark as Cancelled</option>
+                            <option value="Valid">✅ Confirm Payment &amp; Mark Valid</option>
+                            <option value="Checked In">🎟 Mark as Checked In (At Gate)</option>
+                            <option value="Cancelled">❌ Reject / Cancel</option>
                         </select>
                     </label>
+                    <label>
+                        &nbsp;
+                        <button class="btn btn-primary btn-sm" onclick="quickTicketAction()">Apply</button>
+                    </label>
                 </div>
-                <button class="btn btn-primary btn-sm" onclick="quickTicketAction()">Apply</button>
                 <p id="quick-ticket-msg" class="success-msg"></p>
             </div>
 
             <div class="card">
-                <label>
-                    🔍 Search all bookings / tickets / requests (name, phone, code, M-Pesa)
+                <label>🔍 Search all bookings / tickets / requests
                     <input type="text" id="global-search" placeholder="Type to filter tables..." oninput="applySearch()">
                 </label>
             </div>
@@ -93,6 +102,11 @@
             <div class="card">
                 <h3>💻 Web Development Requests</h3>
                 <div class="table-wrap" id="webdev-table">Loading...</div>
+            </div>
+
+            <div class="card">
+                <h3>🗂 Manage Existing Events (Approve / Edit / Payment Number)</h3>
+                <div class="table-wrap" id="events-table">Loading...</div>
             </div>
 
             <div class="card">
@@ -125,6 +139,22 @@
                     </div>
                     <button type="submit" class="btn btn-primary">Create Event</button>
                     <p id="ev-msg" class="success-msg"></p>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>👤 Create Staff Account (Gate Check-In Only)</h3>
+                <form id="staff-form">
+                    <div class="form-row">
+                        <label>Full Name<input type="text" id="staff-name" required></label>
+                        <label>Email<input type="email" id="staff-email" required></label>
+                    </div>
+                    <div class="form-row">
+                        <label>Phone<input type="text" id="staff-phone"></label>
+                        <label>Password<input type="password" id="staff-pass" required></label>
+                    </div>
+                    <button type="submit" class="btn btn-blue btn-sm">Create Staff</button>
+                    <p id="staff-msg" class="success-msg"></p>
                 </form>
             </div>
 

@@ -23,7 +23,7 @@ function statusNote(status) {
         case 'Pending Verification':
             return 'Admin is checking your M-Pesa payment against the expected amount. Do not enter until Valid.';
         case 'Valid':
-            return 'Payment confirmed! Show this QR code at the entrance.';
+            return 'Payment verified! Show this QR code at the entrance.';
         case 'Checked In':
             return 'This ticket has already been checked in at the gate.';
         case 'Cancelled':
@@ -62,11 +62,27 @@ async function loadTicket() {
         document.getElementById('t-status-note').textContent = statusNote(t.status);
 
         const pendingBanner = document.getElementById('pending-banner');
+        const verifiedBanner = document.getElementById('verified-banner');
+        const verifiedLabel = document.getElementById('t-verified-label');
+
         if (t.status === 'Pending Verification') {
             pendingBanner.style.display = 'block';
+            verifiedBanner.classList.add('hidden');
             document.getElementById('t-expected-banner').textContent = 'KSh ' + Number(t.total_paid).toLocaleString();
+            verifiedLabel.textContent = '⏳ Not Verified Yet';
+            verifiedLabel.style.color = '#fde047';
+        } else if (t.status === 'Valid' || t.status === 'Checked In') {
+            pendingBanner.style.display = 'none';
+            verifiedBanner.classList.remove('hidden');
+            document.getElementById('t-verified-amt').textContent = 'KSh ' + Number(t.verified_amount || t.total_paid).toLocaleString();
+            document.getElementById('t-verified-at').textContent = t.verified_at ? ('Verified on: ' + new Date(t.verified_at).toLocaleString()) : '';
+            verifiedLabel.textContent = '✅ Verified';
+            verifiedLabel.style.color = '#86efac';
         } else {
             pendingBanner.style.display = 'none';
+            verifiedBanner.classList.add('hidden');
+            verifiedLabel.textContent = '❌ Cancelled / Rejected';
+            verifiedLabel.style.color = '#fca5a5';
         }
 
         document.getElementById('t-qr').src = t.qr_code;

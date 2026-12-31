@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CedoBookings — Laundry, DJ Blitz, Events &amp; Web Development</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
 </head>
 <body>
 
@@ -60,5 +62,10 @@
         <p>CedoBookings — Payments via M-Pesa 0740112216 (Pochi la Biashara)</p>
     </footer>
 
+    <script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+    </script>
 </body>
 </html>
